@@ -9,7 +9,6 @@ from src.gemini_client import (
 
 st.set_page_config(page_title="SmartScribe", layout="wide")
 
-# --- CUSTOM CSS FOR NEW-GEN DARK AESTHETIC ---
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap');
@@ -176,20 +175,16 @@ h1 {
 
 </style>
 """, unsafe_allow_html=True)
-# --- END OF CSS ---
 
 
-st.title("SmartScribe") # Emoji removed
-st.markdown("Your AI-powered handwriting digitization and analysis tool.")
+st.title("SmartScribe") 
+st.markdown(" ")
 
-# ---------------- Tabs ----------------
 tab1, tab2, tab3 = st.tabs(["Exam Evaluation", "Doctor's Prescription", "General Handwriting"])
 
-# ---------------- General Handwriting (Tab 3) ----------------
 with tab3:
     st.header("General Handwriting Evaluation")
     
-    # --- ADDED DESCRIPTION ---
     with st.expander("How to Use"):
         st.markdown("""
         1.  Upload a clear image of any handwritten text.
@@ -197,10 +192,9 @@ with tab3:
         3.  Download the result as a text file.
         """)
     
-    # --- REMOVED CAMERA & COLUMNS ---
     uploaded_file = st.file_uploader("Upload image", type=["png","jpg","jpeg"], key="gen_upload")
     
-    image_file = uploaded_file # No more 'captured_image'
+    image_file = uploaded_file 
     
     if image_file:
         pil_image = Image.open(image_file).convert("RGB")
@@ -221,11 +215,9 @@ with tab3:
                     mime="text/plain"
                 )
 
-# ---------------- Exam Evaluation (Tab 1) ----------------
 with tab1:
     st.header("Exam Evaluation")
     
-    # --- ADDED DESCRIPTION ---
     with st.expander("How to Use"):
         st.markdown("""
         1.  Upload a clear image of the **Question Paper**.
@@ -235,7 +227,6 @@ with tab1:
         4.  Click **"Grade Exam"** to get a full report.
         """)
 
-    # --- REMOVED CAMERA & COLUMNS ---
     q_file = st.file_uploader("1. Upload Question Paper", type=["png","jpg","jpeg"], key="exam_q_upload")
     a_file = st.file_uploader("2. Upload Answer Sheet", type=["png","jpg","jpeg"], key="exam_a_upload")
     
@@ -265,11 +256,9 @@ with tab1:
                     mime="text/plain"
                 )
 
-# ---------------- Doctor's Prescription (Tab 2) ----------------
 with tab2:
     st.header("Doctor's Prescription Evaluation")
     
-    # --- ADDED DESCRIPTION ---
     with st.expander("How to Use"):
         st.markdown("""
         1.  Upload a clear image of a doctor's prescription.
@@ -277,10 +266,9 @@ with tab2:
         3.  Download the analysis as a text file.
         """)
 
-    # --- REMOVED CAMERA & COLUMNS ---
     uploaded_file = st.file_uploader("Upload prescription", type=["png","jpg","jpeg"], key="pres_upload")
 
-    image_file = uploaded_file # No more 'captured_image'
+    image_file = uploaded_file 
     
     if image_file:
         pil_image = Image.open(image_file).convert("RGB")
